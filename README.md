@@ -1,6 +1,6 @@
-# Run GitHub CI in ReactOS 
+# Run GitHub CI in LiberNT 
 
-![Test](https://github.com/vmactions/reactos-vm/workflows/Test/badge.svg)
+![Test](https://github.com/vmactions/libernt-vm/workflows/Test/badge.svg)
 
 
 
@@ -15,7 +15,7 @@ Powered by [AnyVM.org](https://anyvm.org)
 >
 > These VMs are now AI-ready. With the **[vmactions-ci skill](https://github.com/vmactions/vmactions-skill)**, an AI coding agent -- Claude Code, Codex, Copilot CLI, Gemini CLI, and others -- understands the full vmactions interface and writes the GitHub Actions CI for you, **automatically**.
 >
-> Just describe what you want in plain language, e.g. *"run my tests on ReactOS"* or *"check that my project builds on ReactOS aarch64"*, and the agent generates a correct, ready-to-commit `test.yml`. It will:
+> Just describe what you want in plain language, e.g. *"run my tests on LiberNT"* or *"check that my project builds on LiberNT aarch64"*, and the agent generates a correct, ready-to-commit `test.yml`. It will:
 >
 > - pick the right action, `release`, and `arch` for your target;
 > - install your toolchain and dependencies in the `prepare` step;
@@ -27,78 +27,69 @@ Powered by [AnyVM.org](https://anyvm.org)
 >
 > ### >> [Get the vmactions-ci skill](https://github.com/vmactions/vmactions-skill) <<
 
-Use this action to run your CI in ReactOS.
+Use this action to run your CI in LiberNT.
 
-The github workflow only supports Ubuntu, Windows and MacOS. But what if you need to use ReactOS?
+The github workflow only supports Ubuntu, Windows and MacOS. But what if you need to use LiberNT?
 
 
 All the supported releases are here:
 
 
 
-| Release | i386 (x86 32-bit) |
-|---------|---------|
-| 0.4.16 | ✅ (tar) |
-| 0.4.15 | ✅ (tar) |
+| Release | x86_64 | aarch64 |
+|---------|---------|---------|
+| nt10.0-043-2555 | ✅ (tar) | ✅ (tar) |
 
-<!-- url-template: VM_ISO_LINK = https://github.com/reactos/reactos/releases/download/{V}-release/ReactOS-{V}-i386.zip -->
-<!-- arch-label: i386 = i386 (x86 32-bit) -->
-
-> **Note:** ReactOS support is a **tech preview**. Remote command execution
-> works, and file sync works via `tar` streamed over the same telnet channel:
-> ReactOS ships no archiver of its own, so the builder bakes **busybox-w32**
-> (a single static GPL PE32, verified to run on ReactOS) at `C:\anyvm\tar.exe`
-> and the host streams a ustar archive down the connection in both
-> directions (`anyvmtd` escapes outbound IAC so the binary stream survives).
+> **Note:** LiberNT support is a **tech preview**, and upstream itself
+> publishes only **Debug** snapshot builds, all marked pre-release. Remote
+> command execution works over telnet, and file sync works via `tar` streamed
+> over that same channel (busybox-w32 is baked at `C:\anyvm\tar.exe`).
 >
-> ReactOS ships no remote-access server of any kind -- `base/applications/network`
-> has a telnet *client*, and the rapps database offers only PuTTY and WinSCP,
-> also clients -- so this builder supplies its own: `files/anyvmtd.c`, a small
-> Win32 telnet server cross-compiled with mingw-w64, copied onto the installed
-> volume while it is offline and registered as a boot-time service from the
-> unattended answer file. The guest is driven over that channel
-> (`VM_TRANSPORT=telnet`, the same engine path plan9-builder uses).
-> It authenticates nobody and is reachable only through the loopback-bound
-> QEMU hostfwd.
+> The image is upstream's own pre-installed disk (`LiberNT-img-*.zip`), not an
+> install. The builder only changes it offline: it grows the disk and the NTFS
+> `C:` volume by 200 GB, sets the boot menu timeout to 0, and adds
+> `C:\anyvm` with `anyvmtd`, a small no-login Win32 telnet server
+> (LiberNT's own `telnetd` asks for a password, which anyvm's telnet channel
+> cannot answer). `anyvmtd` is registered as an auto-start service directly in
+> the `SYSTEM` hive. It authenticates nobody: whoever can reach the forwarded
+> control port gets a `cmd.exe` shell. anyvm forwards that port on the host's
+> loopback and private (LAN) addresses unless `--public` widens it further.
 >
-> For sync, the guest was surveyed live rather than assumed. There is no sshd
-> and no ssh client (so no rsync / sshfs / scp), no 9P client, no SMB
-> redirector at all (`mrxsmb.sys` is absent, which also rules out QEMU's
-> built-in slirp `smb=` share), and ReactOS's `certutil` is a stub with only
-> `-hashfile` -- no `-encode` / `-decode`, so even a base64-over-the-telnet-
-> channel fallback is out.
+> **x86_64** runs on the `pc` machine with AHCI, e1000 and std VGA, and is
+> capped at **3072 MB** of RAM: from 3.5 GB up, RAM crosses the 4 GB line
+> and LiberNT's HAL bug-checks when its 32-bit DMA drivers are handed a
+> buffer above it. anyvm applies the cap even if `--mem` asks for more.
 >
-> **NFS is the interesting one: it ships, it is correctly registered, and it
-> still does not work.** The image carries the full ms-nfs41-client stack
-> (`nfs41_driver.sys`, `nfsd.exe`, `nfs41_np.dll`), `ProviderOrder` is already
-> `nfs41_driver`, and `net start nfs41_driver` reaches STATE 4 RUNNING. But
-> the daemon service -- named `pnfs`, not `nfsd` -- hangs in START_PENDING,
-> and `net use Z: \\<host>\<export>` fails with System error 2 against an
-> export the guest can ping. That is a ReactOS bug, not a builder gap.
+> **aarch64** runs on the `virt` machine with UEFI, NVMe, virtio-net and a
+> `ramfb` framebuffer (LiberNT arm64 has no virtio-blk or virtio-gpu
+> driver), and has no RAM cap. Its FAT boot partition is retyped to an EFI
+> System Partition so that `\Windows` is `C:` as on x86_64, and its
+> busybox-w32 is built from source without the UTF-8 code-page manifest,
+> which LiberNT does not support.
 >
-> (The other candidates that would have needed new code -- driving the guest's
-> `ftp`/`ncftp` client from a host-side FTP server, or a put/get protocol in
-> `anyvmtd` -- are superseded by the tar stream.)
-
-> **Note:** 0.4.15 (2025-03-21) is the newest ReactOS *release*, and x86
-> 32-bit is the only architecture it ships. Newer-looking tags in the
-> repository -- `0.4.16`, `0.4.16-RC2`, `0.4.17-dev` -- are bare git tags with
-> no published release and no downloadable media (`releases/tags/0.4.16`
-> answers 404), which is why `hooks/upstream_check.py` filters on a real
-> release carrying an `*-iso.zip` asset rather than on tag names.
+> **Accelerator:** LiberNT x86_64 boots under TCG and under Windows WHPX.
+> Under KVM inside WSL2 on an AMD host it bug-checks about 30 seconds into
+> every boot: Hyper-V's nested AMD-V now and then lets a guest write to CR8
+> through without the VM exit KVM asked for, KVM then puts its stale value
+> back, and the IRQL the Debug kernel reads from CR8 no longer matches the
+> code it is running, so an IRQL assertion fires. None of the QEMU options
+> tried avoided it. anyvm therefore uses TCG for LiberNT x86_64 on every
+> Linux host that is a Hyper-V guest on an AMD CPU (WSL2, Linux VMs on
+> Hyper-V or Azure) unless `--cpu-type` is given, and the images are built
+> under TCG (GitHub-hosted runners are Azure VMs).
 
 How the images are built:
 
 Each image is built automatically in the
-[anyvm-org/reactos-builder](https://github.com/anyvm-org/reactos-builder)
-repo's GitHub Actions: it downloads the official ReactOS release ISO,
-boots it in QEMU, runs the ReactOS setup unattended, adds a telnet
-service for remote access, and exports the installed disk as a
-compressed qcow2 image.
+[anyvm-org/libernt-builder](https://github.com/anyvm-org/libernt-builder)
+repo's GitHub Actions: it downloads upstream's pre-installed LiberNT disk
+image, grows the disk, adds a telnet service for remote access, boots it in
+QEMU to verify the remote channel, and exports the disk as a compressed
+qcow2 image.
 
-Upstream install media: the official ReactOS release ISOs from
-https://github.com/reactos/reactos/releases (download page:
-https://reactos.org/download/).
+Upstream images: the LiberNT-img zips published on
+https://github.com/LiberNT/LiberNT/releases (project page:
+https://libernt.com).
 
 
 
@@ -115,15 +106,15 @@ on: [push]
 jobs:
   test:
     runs-on: ubuntu-latest
-    name: A job to run test in ReactOS
+    name: A job to run test in LiberNT
     env:
       MYTOKEN : ${{ secrets.MYTOKEN }}
       MYTOKEN2: "value2"
     steps:
     - uses: actions/checkout@v7
-    - name: Test in ReactOS
+    - name: Test in LiberNT
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -140,7 +131,7 @@ jobs:
 ```
 
 
-The latest major version is: `v1`, which is the most recommended to use. (You can also use the latest full version: `v1.0.5`)  
+The latest major version is: `v0`, which is the most recommended to use. (You can also use the latest full version: `v0.0.0`)  
 
 
 If you are migrating from the previous `v0`, please change the `runs-on: ` to `runs-on: ubuntu-latest`
@@ -177,7 +168,7 @@ The code is shared from the host to the VM via the first sync method listed for 
 
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         sync: sshfs  # or: nfs
 
@@ -199,7 +190,7 @@ When using a copy based sync method (`rsync`, `scp`, `tar` or `9p`), you can def
 
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         sync: rsync
         copyback: false
@@ -225,7 +216,7 @@ You can add NAT port between the host and the VM.
 ...
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         nat: |
           "8080": "80"
@@ -244,7 +235,7 @@ The default memory of the VM is 6144MB, you can use `mem` option to set the memo
 ...
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         mem: 4096
 ...
@@ -259,7 +250,7 @@ The VM is using all the cpu cores of the host by default, you can use `cpu` opti
 ...
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         cpu: 3
 ...
@@ -268,15 +259,15 @@ The VM is using all the cpu cores of the host by default, you can use `cpu` opti
 
 ## 5. Select release
 
-It uses [the ReactOS 0.4.16](conf/default.release.conf) by default, you can use `release` option to use another version of ReactOS:
+It uses [the LiberNT nt10.0-043-2555](conf/default.release.conf) by default, you can use `release` option to use another version of LiberNT:
 
 ```yaml
 ...
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
-        release: "0.4.15"
+        release: "nt10.0-043-2555"
 ...
 ```
 
@@ -286,13 +277,13 @@ You can also give only the leading, `.` separated part of a release. The newest 
 ...
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
-        release: "0"
+        release: "nt10"
 ...
 ```
 
-Here `release: "0"` runs the newest `0.x` release of ReactOS. Give more parts to narrow it down: `release: "0.4"` runs the newest `0.4.x`. Each part you give has to match in full, so a release that does not exist fails the job instead of quietly falling back to another one.
+Here `release: "nt10"` runs the newest `nt10.x` release of LiberNT. Each part you give has to match in full, so a release that does not exist fails the job instead of quietly falling back to another one.
 
 ## 6. Select architecture
 
@@ -302,7 +293,7 @@ The vm is using x86_64(AMD64) by default, but you can use `arch` option to chang
 ...
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         arch: aarch64
 ...
@@ -324,16 +315,16 @@ Support custom shell:
     - uses: actions/checkout@v7
     - name: Start VM
       id: vm
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         sync: nfs
     - name: Custom shell step 1
-      shell: reactos {0}
+      shell: libernt {0}
       run: |
         pwd
         echo "this is step 1, running inside the VM"
     - name: Custom shell step 2
-      shell: reactos {0}
+      shell: libernt {0}
       run: |
         pwd
         echo "this is step 2, running inside the VM"
@@ -355,7 +346,7 @@ You can also use `custom-shell-name` to set a custom name for the shell wrapper:
     - uses: actions/checkout@v7
     - name: Start VM
       id: vm
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         sync: nfs
         custom-shell-name: vmsh
@@ -381,7 +372,7 @@ If the time in VM is not correct, You can use `sync-time` option to synchronize 
 ...
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         sync-time: true
 ...
@@ -396,7 +387,7 @@ By default, the action caches `apt` packages on the host and VM images/artifacts
 ...
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         disable-cache: true
 ...
@@ -411,7 +402,7 @@ The `prepare` step (installing packages etc.) normally runs on every build. With
 ...
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         cache-after-prepare: true
         prepare: |
@@ -431,7 +422,7 @@ The cache key only covers the `prepare` text itself. When `prepare` runs a scrip
     - uses: actions/checkout@v7
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         cache-after-prepare: true
         cache-after-prepare-key-suffix: deps-${{ hashFiles('ci/install-deps.sh') }}
@@ -467,7 +458,7 @@ Then use it in the workflow:
 ...
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
 
@@ -480,7 +471,7 @@ You can also set the `vnc-password` parameter to set a custom password to protec
 ...
     - name: Test
       id: test
-      uses: vmactions/reactos-vm@v1
+      uses: vmactions/libernt-vm@v0
       with:
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
         vnc-password: ${{ secrets.VNC_PASSWORD }}
@@ -497,7 +488,7 @@ See more: [debug on error](https://github.com/vmactions/.github/wiki/debug%E2%80
 
 # Under the hood
 
-We use Qemu to run the ReactOS VM.
+We use Qemu to run the LiberNT VM.
 
 
 
