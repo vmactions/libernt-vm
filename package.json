@@ -1,0 +1,27 @@
+{
+  "name": "vmactions-ReactOS",
+  "version": "1.0.5",
+  "description": "GitHub actions for ReactOS",
+  "type": "module",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vmactions/reactos-vm.git"
+  },
+  "keywords": [
+    "GitHub",
+    "Actions",
+    "ReactOS"
+  ],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/vmactions/reactos-vm/issues"
+  },
+  "homepage": "https://github.com/vmactions/reactos-vm",
+  "dependencies": {
+    "@actions/core": "^3.0.0",
+    "@actions/exec": "^3.0.0",
+    "@actions/cache": "^6.0.0"
+  }
+}
