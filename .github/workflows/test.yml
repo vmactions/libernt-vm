@@ -111,7 +111,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -253,7 +253,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -458,7 +458,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -585,7 +585,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         mem: 4096
         debug: true
@@ -655,7 +655,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         mem: 4096
         debug: true
@@ -759,7 +759,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -844,7 +844,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         prepare: |
           ver
@@ -939,7 +939,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in LiberNT
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -987,7 +987,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1098,7 +1098,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         mem: 4096
         debug: true
@@ -1155,7 +1155,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         mem: 4096
         debug: true
@@ -1230,7 +1230,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         mem: 4096
         debug: true
@@ -1286,7 +1286,7 @@ jobs:
     - name: Test in LiberNT
       if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         mem: 4096
         debug: true
@@ -1355,7 +1355,7 @@ jobs:
     - name: Test in LiberNT
       id: testerr
       continue-on-error: true
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1401,7 +1401,7 @@ jobs:
     - name: Test in LiberNT
       id: testpass
       continue-on-error: true
-      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
+      uses: vmactions/libernt-vm@a3b68269e1e5f70225ccb1901d324c8cad6d2a72
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
