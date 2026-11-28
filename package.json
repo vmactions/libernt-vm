@@ -1,6 +1,6 @@
 {
   "name": "vmactions-LiberNT",
-  "version": "",
+  "version": "1.0.0",
   "description": "GitHub actions for LiberNT",
   "type": "module",
   "main": "index.js",
