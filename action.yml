@@ -1,10 +1,10 @@
-name: 'ReactOS-vm'
-description: 'Test in a real ReactOS virtual machine on GitHub Actions -- QEMU-powered, with SSH and two-way folder sync'
+name: 'LiberNT-vm'
+description: 'Test in a real LiberNT virtual machine on GitHub Actions -- QEMU-powered, with SSH and two-way folder sync'
 inputs:
   osname:
     description: 'The OS name'
     required: true
-    default: 'reactos'
+    default: 'libernt'
   prepare:
     description: 'Install some tools before CI runs'
     required: false
@@ -12,13 +12,13 @@ inputs:
     description: 'The CI command to run'
     required: false
   release:
-    description: 'The release version of ReactOS vm. Only the leading, "." separated part of it is enough, the newest matching release is used.'
+    description: 'The release version of LiberNT vm. Only the leading, "." separated part of it is enough, the newest matching release is used.'
     required: false
   arch:
-    description: 'The cpu architecture of ReactOS vm'
+    description: 'The cpu architecture of LiberNT vm'
     required: false
   envs:
-    description: 'The envs to pass into ReactOS vm'
+    description: 'The envs to pass into LiberNT vm'
     required: false
   mem:
     description: 'Set the memory size of the vm'
@@ -28,7 +28,7 @@ inputs:
     description: 'Set the cpu cores of the vm'
     required: false
   nat:
-    description: 'The NAT ports to ReactOS vm'
+    description: 'The NAT ports to LiberNT vm'
     required: false
   usesh:
     description: 'Deprecated and ignored. The prepare/run scripts are always executed with sh.'

@@ -1,32 +1,16 @@
-          - release: "0.4.15"
-            arch: aarch64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: riscv64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: powerpc64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: sparc64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: ppc64le
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: s390x
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
+            arch: i386
+          - release: "nt10.0-043-2555"
             arch: loongarch64
-          - release: "0.4.15"
-            arch: armv7
-          - release: "0.4.16"
-            arch: aarch64
-          - release: "0.4.16"
-            arch: riscv64
-          - release: "0.4.16"
-            arch: powerpc64
-          - release: "0.4.16"
-            arch: sparc64
-          - release: "0.4.16"
-            arch: ppc64le
-          - release: "0.4.16"
-            arch: s390x
-          - release: "0.4.16"
-            arch: loongarch64
-          - release: "0.4.16"
+          - release: "nt10.0-043-2555"
             arch: armv7

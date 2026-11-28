@@ -36,11 +36,11 @@ jobs:
   # used by testtar/test9p, for the same reason it is used there: no method name
   # is a substring of another method name or of any arch key in the map.
   testsshfs:
-    if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', 'sshfs') }}
+    if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'sshfs') }}
     strategy:
       fail-fast: false
       matrix:
-        release: [ "0.4.15", "0.4.16"
+        release: [ "nt10.0-043-2555"
  ]
         arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
@@ -69,54 +69,30 @@ jobs:
           - runs: "ubuntu-26.04"
             arch: "aarch64"
           # Manual matrix excludes only; combos with no conf are auto-excluded.
-          # ReactOS has NO x86_64 build upstream (i386 only). Conf absence
-          # only auto-excludes suffix arches, so the implicit-base x86_64 leg
-          # (arch: "") must be excluded by hand.
-          - arch: ""
-          - release: "0.4.15"
-            arch: aarch64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: riscv64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: powerpc64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: sparc64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: ppc64le
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: s390x
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
+            arch: i386
+          - release: "nt10.0-043-2555"
             arch: loongarch64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: armv7
-          - release: "0.4.16"
-            arch: aarch64
-          - release: "0.4.16"
-            arch: riscv64
-          - release: "0.4.16"
-            arch: powerpc64
-          - release: "0.4.16"
-            arch: sparc64
-          - release: "0.4.16"
-            arch: ppc64le
-          - release: "0.4.16"
-            arch: s390x
-          - release: "0.4.16"
-            arch: loongarch64
-          - release: "0.4.16"
-            arch: armv7
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: ""
-          - release: "0.4.15"
-            arch: "i386"
-          - release: "0.4.16"
-            arch: ""
-          - release: "0.4.16"
-            arch: "i386"
+          - release: "nt10.0-043-2555"
+            arch: "aarch64"
 
 
     runs-on: ${{ matrix.runs }}
-    name: sshfs ReactOS
+    name: sshfs LiberNT
     env:
       MYTOKEN : ${{ secrets.MYTOKEN }}
       MYTOKEN2: "value2"
@@ -125,17 +101,17 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 #    - name: Creating Web console
-#      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
+#      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
 #      uses: vmactions/cf-tunnel@v0
 #      id: tunnel
 #      with:
 #        protocol: http
 #        port: 8000
 
-    - name: Test in ReactOS
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
+    - name: Test in LiberNT
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -165,7 +141,7 @@ jobs:
 
 
     - name: Test NAT
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       env:
         VM_USER: ""
       run: |
@@ -174,8 +150,8 @@ jobs:
         [ "$TEST_ENV" = "abc" ]
         ssh -v -p 20022 ${VM_USER:-root}@localhost  "uname -a;whoami;pwd"
     - name: Test custom shell
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
-      shell: reactos {0}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
+      shell: libernt {0}
       run: |
         pwd
           ver
@@ -210,11 +186,11 @@ jobs:
 
   # Two-level sync gating -- see the comment above testsshfs.
   testnfs:
-    if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', 'nfs') }}
+    if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'nfs') }}
     strategy:
       fail-fast: false
       matrix:
-        release: [ "0.4.15", "0.4.16"
+        release: [ "nt10.0-043-2555"
  ]
         arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
@@ -243,54 +219,30 @@ jobs:
           - runs: "ubuntu-26.04"
             arch: "aarch64"
           # Manual matrix excludes only; combos with no conf are auto-excluded.
-          # ReactOS has NO x86_64 build upstream (i386 only). Conf absence
-          # only auto-excludes suffix arches, so the implicit-base x86_64 leg
-          # (arch: "") must be excluded by hand.
-          - arch: ""
-          - release: "0.4.15"
-            arch: aarch64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: riscv64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: powerpc64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: sparc64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: ppc64le
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: s390x
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
+            arch: i386
+          - release: "nt10.0-043-2555"
             arch: loongarch64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: armv7
-          - release: "0.4.16"
-            arch: aarch64
-          - release: "0.4.16"
-            arch: riscv64
-          - release: "0.4.16"
-            arch: powerpc64
-          - release: "0.4.16"
-            arch: sparc64
-          - release: "0.4.16"
-            arch: ppc64le
-          - release: "0.4.16"
-            arch: s390x
-          - release: "0.4.16"
-            arch: loongarch64
-          - release: "0.4.16"
-            arch: armv7
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: ""
-          - release: "0.4.15"
-            arch: "i386"
-          - release: "0.4.16"
-            arch: ""
-          - release: "0.4.16"
-            arch: "i386"
+          - release: "nt10.0-043-2555"
+            arch: "aarch64"
 
 
     runs-on: ${{ matrix.runs }}
-    name: nfs ReactOS
+    name: nfs LiberNT
     env:
       MYTOKEN : ${{ secrets.MYTOKEN }}
       MYTOKEN2: "value2"
@@ -298,10 +250,10 @@ jobs:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
     - uses: actions/checkout@v7
-    - name: Test in ReactOS
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
+    - name: Test in LiberNT
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -331,7 +283,7 @@ jobs:
 
 
     - name: Test NAT
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       env:
         VM_USER: ""
       run: |
@@ -343,8 +295,8 @@ jobs:
         [ "$TEST_ENV" = "abc" ]
         ssh -v -p 20022 ${VM_USER:-root}@localhost "uname -a;whoami;pwd"
     - name: Test custom shell
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
-      shell: reactos {0}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
+      shell: libernt {0}
       run: |
         pwd
           ver
@@ -363,8 +315,8 @@ jobs:
     # the server, so no server setting can let a non-owner write a 0755
     # share).
     - name: Non-root write
-      if: ${{ matrix.arch == '' && contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'nfs') && !contains(github.repository, 'hurd') && !contains(github.repository, 'haiku') && !contains(github.repository, 'dragonflybsd') }}
-      shell: reactos {0}
+      if: ${{ matrix.arch == '' && contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'nfs') && !contains(github.repository, 'hurd') && !contains(github.repository, 'haiku') && !contains(github.repository, 'dragonflybsd') }}
+      shell: libernt {0}
       run: |
         set -e
         mnt="$(pwd)"
@@ -386,7 +338,7 @@ jobs:
         id "$u"
         su "$u" -c "cd '$mnt' && mkdir nonroot.dir && echo x > nonroot.dir/f && echo y >> nonroot.dir/f && mv nonroot.dir/f nonroot.dir/g && cat nonroot.dir/g"
     - name: Non-root write (host side)
-      if: ${{ matrix.arch == '' && contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'nfs') && !contains(github.repository, 'hurd') && !contains(github.repository, 'haiku') && !contains(github.repository, 'dragonflybsd') }}
+      if: ${{ matrix.arch == '' && contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'nfs') && !contains(github.repository, 'hurd') && !contains(github.repository, 'haiku') && !contains(github.repository, 'dragonflybsd') }}
       run: |
         set -e
         f="$GITHUB_WORKSPACE/nonroot.dir/g"
@@ -432,11 +384,11 @@ jobs:
 
   # Two-level sync gating -- see the comment above testsshfs.
   testscp:
-    if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', 'scp') }}
+    if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'scp') }}
     strategy:
       fail-fast: false
       matrix:
-        release: [ "0.4.15", "0.4.16"
+        release: [ "nt10.0-043-2555"
  ]
         arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
@@ -465,54 +417,30 @@ jobs:
           - runs: "ubuntu-26.04"
             arch: "aarch64"
           # Manual matrix excludes only; combos with no conf are auto-excluded.
-          # ReactOS has NO x86_64 build upstream (i386 only). Conf absence
-          # only auto-excludes suffix arches, so the implicit-base x86_64 leg
-          # (arch: "") must be excluded by hand.
-          - arch: ""
-          - release: "0.4.15"
-            arch: aarch64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: riscv64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: powerpc64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: sparc64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: ppc64le
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: s390x
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
+            arch: i386
+          - release: "nt10.0-043-2555"
             arch: loongarch64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: armv7
-          - release: "0.4.16"
-            arch: aarch64
-          - release: "0.4.16"
-            arch: riscv64
-          - release: "0.4.16"
-            arch: powerpc64
-          - release: "0.4.16"
-            arch: sparc64
-          - release: "0.4.16"
-            arch: ppc64le
-          - release: "0.4.16"
-            arch: s390x
-          - release: "0.4.16"
-            arch: loongarch64
-          - release: "0.4.16"
-            arch: armv7
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: ""
-          - release: "0.4.15"
-            arch: "i386"
-          - release: "0.4.16"
-            arch: ""
-          - release: "0.4.16"
-            arch: "i386"
+          - release: "nt10.0-043-2555"
+            arch: "aarch64"
 
 
     runs-on: ${{ matrix.runs }}
-    name: scp ReactOS
+    name: scp LiberNT
     env:
       MYTOKEN : ${{ secrets.MYTOKEN }}
       MYTOKEN2: "value2"
@@ -521,16 +449,16 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 #    - name: Creating Web console
-#      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
+#      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
 #      uses: vmactions/cf-tunnel@v0
 #      id: tunnel
 #      with:
 #        protocol: http
 #        port: 8000
-    - name: Test in ReactOS
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
+    - name: Test in LiberNT
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -562,7 +490,7 @@ jobs:
 
 
     - name: Test files
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       env:
         VM_USER: ""
       run: |
@@ -578,17 +506,17 @@ jobs:
     # get no GITHUB_WORKSPACE (SendEnv excluded), so the custom shell does not
     # run in the synced work tree.
     - name: Prepare custom shell sync test file on host
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
       run: |
         echo "host-data" > hostfile.txt
     - name: Test custom shell file sync
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
-      shell: reactos {0}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
+      shell: libernt {0}
       run: |
         [ "$(cat hostfile.txt)" = "host-data" ]
         echo "vm-data" > vmfile.txt
     - name: Verify custom shell copyback on host
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
       run: |
         set -e
         [ "$(cat vmfile.txt)" = "vm-data" ]
@@ -634,9 +562,9 @@ jobs:
     # Repo-level gate, same expression the steps below already use. Without it
     # the guests whose builder does not list tar still spawn this job and green
     # it with every step skipped.
-    if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', 'tar') }}
+    if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
     runs-on: ubuntu-26.04
-    name: tar ReactOS
+    name: tar LiberNT
     env:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
@@ -654,10 +582,10 @@ jobs:
           conf
           .github
         sparse-checkout-cone-mode: true
-    - name: Test in ReactOS
-      if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', 'tar') }}
+    - name: Test in LiberNT
+      if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         mem: 4096
         debug: true
@@ -667,7 +595,7 @@ jobs:
           echo tar-vm-data> C:\work\fromvm.txt
 
     - name: Verify tar copyback on host
-      if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', 'tar') }}
+      if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
       run: |
         set -e
         ls -lah "$HOME/work"
@@ -709,9 +637,9 @@ jobs:
   test9p:
     # Repo-level gate -- see testtar. Only the 9p guests have this transport,
     # so on every other repo this job was a green do-nothing.
-    if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', '9p') }}
+    if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
     runs-on: ubuntu-26.04
-    name: 9p ReactOS
+    name: 9p LiberNT
     env:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
@@ -724,10 +652,10 @@ jobs:
           conf
           .github
         sparse-checkout-cone-mode: true
-    - name: Test in ReactOS
-      if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', '9p') }}
+    - name: Test in LiberNT
+      if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         mem: 4096
         debug: true
@@ -735,7 +663,7 @@ jobs:
         run: |
 
     - name: Verify 9P share on host
-      if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', '9p') }}
+      if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
       run: |
         set -e
         ls -lah "$HOME/work"
@@ -769,11 +697,11 @@ jobs:
   # testcustomshell both exercise the default sync (rsync), so they share the
   # rsync exclude file.
   test:
-    if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', 'rsync') }}
+    if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'rsync') }}
     strategy:
       fail-fast: false
       matrix:
-        release: [ "0.4.15", "0.4.16"
+        release: [ "nt10.0-043-2555"
  ]
         arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
@@ -797,65 +725,41 @@ jobs:
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
           # Manual matrix excludes only; combos with no conf are auto-excluded.
-          # ReactOS has NO x86_64 build upstream (i386 only). Conf absence
-          # only auto-excludes suffix arches, so the implicit-base x86_64 leg
-          # (arch: "") must be excluded by hand.
-          - arch: ""
-          - release: "0.4.15"
-            arch: aarch64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: riscv64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: powerpc64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: sparc64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: ppc64le
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: s390x
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
+            arch: i386
+          - release: "nt10.0-043-2555"
             arch: loongarch64
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: armv7
-          - release: "0.4.16"
-            arch: aarch64
-          - release: "0.4.16"
-            arch: riscv64
-          - release: "0.4.16"
-            arch: powerpc64
-          - release: "0.4.16"
-            arch: sparc64
-          - release: "0.4.16"
-            arch: ppc64le
-          - release: "0.4.16"
-            arch: s390x
-          - release: "0.4.16"
-            arch: loongarch64
-          - release: "0.4.16"
-            arch: armv7
-          - release: "0.4.15"
+          - release: "nt10.0-043-2555"
             arch: ""
-          - release: "0.4.15"
-            arch: "i386"
-          - release: "0.4.16"
-            arch: ""
-          - release: "0.4.16"
-            arch: "i386"
+          - release: "nt10.0-043-2555"
+            arch: "aarch64"
 
 
 
     runs-on: ${{ matrix.runs }}
-    name: rsync default ReactOS
+    name: rsync default LiberNT
     env:
       MYTOKEN : ${{ secrets.MYTOKEN }}
       MYTOKEN2: "value2"
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
     - uses: actions/checkout@v7
-    - name: Test in ReactOS
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
+    - name: Test in LiberNT
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -877,7 +781,7 @@ jobs:
           dir C:\work
 
     - name: Test NAT
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       env:
         VM_USER: ""
       run: |
@@ -887,8 +791,8 @@ jobs:
         ssh -v  -p 20022 ${VM_USER:-root}@localhost  "uname -a;whoami;pwd"
 
     - name: Test custom shell
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
-      shell: reactos {0}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
+      shell: libernt {0}
       run: |
         pwd
           ver
@@ -928,19 +832,19 @@ jobs:
   # or arch, and every builder bump changes the cache key, so each image's
   # download path is still exercised then.
   testdisablecache:
-    if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', 'rsync') }}
+    if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'rsync') }}
     strategy:
       fail-fast: false
     runs-on: ubuntu-26.04
-    name: disable-cache ReactOS
+    name: disable-cache LiberNT
     env:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
     - uses: actions/checkout@v7
-    - name: Test in ReactOS
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+    - name: Test in LiberNT
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         prepare: |
           ver
@@ -985,7 +889,7 @@ jobs:
   # generate.tpl.yml, the arch matrices above and CONF_ARCHES in index.js.
   defaultreleasearches:
     runs-on: ubuntu-26.04
-    name: default release arches ReactOS
+    name: default release arches LiberNT
     outputs:
       arches: ${{ steps.list.outputs.arches }}
     steps:
@@ -1020,7 +924,7 @@ jobs:
     # aarch64 on the arm runner (KVM); booting it under TCG on the x86 runner
     # is covered by the rsync default matrix.
     runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-26.04-arm' || 'ubuntu-26.04' }}
-    name: default release ReactOS
+    name: default release LiberNT
     env:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
@@ -1033,9 +937,9 @@ jobs:
           conf
           .github
         sparse-checkout-cone-mode: true
-    - name: Test in ReactOS
+    - name: Test in LiberNT
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1069,21 +973,21 @@ jobs:
   # are action-side features, not per-release or per-arch ones, so a full
   # matrix only multiplied the runner time.
   testcustomshell:
-    if: ${{ contains('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}', 'rsync') }}
+    if: ${{ contains('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'rsync') }}
     strategy:
       fail-fast: false
     runs-on: ubuntu-26.04
-    name: customshell ReactOS
+    name: customshell LiberNT
     env:
       MYTOKEN : ${{ secrets.MYTOKEN }}
       MYTOKEN2: "value2"
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
     - uses: actions/checkout@v7
-    - name: Test in ReactOS
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+    - name: Test in LiberNT
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1104,7 +1008,7 @@ jobs:
           dir C:\work
 
     - name: Test NAT
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       env:
         VM_USER: ""
       run: |
@@ -1114,7 +1018,7 @@ jobs:
         ssh -v  -p 20022 ${VM_USER:-root}@localhost  "uname -a;whoami;pwd"
 
     - name: Test custom shell
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       shell: vmsh {0}
       run: |
         pwd
@@ -1127,17 +1031,17 @@ jobs:
     # its guest gets no GITHUB_WORKSPACE (SendEnv excluded), so the custom
     # shell does not run in the synced work tree.
     - name: Prepare custom shell sync test file on host
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
       run: |
         echo "host-data" > hostfile.txt
     - name: Test custom shell file sync
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
       shell: vmsh {0}
       run: |
         [ "$(cat hostfile.txt)" = "host-data" ]
         echo "vm-data" > vmfile.txt
     - name: Verify custom shell copyback on host
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
       run: |
         set -e
         [ "$(cat vmfile.txt)" = "vm-data" ]
@@ -1186,15 +1090,15 @@ jobs:
     strategy:
       fail-fast: false
     runs-on: ubuntu-26.04
-    name: cache-after-prepare seed ReactOS
+    name: cache-after-prepare seed LiberNT
     env:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
     - uses: actions/checkout@v7
-    - name: Test in ReactOS
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+    - name: Test in LiberNT
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         mem: 4096
         debug: true
@@ -1241,17 +1145,17 @@ jobs:
     strategy:
       fail-fast: false
     runs-on: ubuntu-26.04
-    name: cache-after-prepare hit ReactOS
+    name: cache-after-prepare hit LiberNT
     env:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
     - uses: actions/checkout@v7
     # The inputs (notably 'prepare' and the sync method) must be byte-identical
     # to the seed job above: the prepared-image cache key hashes them.
-    - name: Test in ReactOS
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+    - name: Test in LiberNT
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         mem: 4096
         debug: true
@@ -1272,7 +1176,7 @@ jobs:
     # hit-path regression or cross-run cache churn from another ref -- both
     # worth a red job.
     - name: Verify prepare was skipped
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       run: |
         set -e
         echo "cache-after-prepare-hit=${{ steps.test.outputs.cache-after-prepare-hit }}"
@@ -1312,7 +1216,7 @@ jobs:
     strategy:
       fail-fast: false
     runs-on: ubuntu-26.04
-    name: cache-after-prepare key-suffix seed ReactOS
+    name: cache-after-prepare key-suffix seed LiberNT
     env:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
@@ -1323,10 +1227,10 @@ jobs:
       run: |
         echo "hashFiles: ${{ hashFiles('.github/data/datafile.ini') }}"
         [ -n "${{ hashFiles('.github/data/datafile.ini') }}" ]
-    - name: Test in ReactOS
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+    - name: Test in LiberNT
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         mem: 4096
         debug: true
@@ -1371,7 +1275,7 @@ jobs:
     strategy:
       fail-fast: false
     runs-on: ubuntu-26.04
-    name: cache-after-prepare key-suffix hit ReactOS
+    name: cache-after-prepare key-suffix hit LiberNT
     env:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
@@ -1379,10 +1283,10 @@ jobs:
     # The inputs (notably 'prepare', 'cache-after-prepare-key-suffix' and the
     # sync method) must be byte-identical to the seed job above: they all go
     # into the key.
-    - name: Test in ReactOS
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+    - name: Test in LiberNT
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         mem: 4096
         debug: true
@@ -1399,7 +1303,7 @@ jobs:
           dir C:\work
 
     - name: Verify prepare was skipped
-      if: ${{ contains(fromJSON('{"x86_64":[],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":["tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["tar"],"aarch64":["tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       run: |
         set -e
         echo "cache-after-prepare-hit=${{ steps.test.outputs.cache-after-prepare-hit }}"
@@ -1436,7 +1340,7 @@ jobs:
     strategy:
       fail-fast: false
     runs-on: ubuntu-26.04
-    name: test default error ReactOS
+    name: test default error LiberNT
     steps:
     # Sparse, like testtar/test9p: this job runs with the repo's DEFAULT sync,
     # which on the agent guests is the tar or 9P channel, and it would
@@ -1448,10 +1352,10 @@ jobs:
           conf
           .github
         sparse-checkout-cone-mode: true
-    - name: Test in ReactOS
+    - name: Test in LiberNT
       id: testerr
       continue-on-error: true
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1481,7 +1385,7 @@ jobs:
     strategy:
       fail-fast: false
     runs-on: ubuntu-26.04
-    name: test default success ReactOS
+    name: test default success LiberNT
     steps:
     # Sparse, same reason as testerr above -- and this is the job the full
     # payload actually broke: the ReactOS push spent 12 minutes on those
@@ -1494,10 +1398,10 @@ jobs:
           conf
           .github
         sparse-checkout-cone-mode: true
-    - name: Test in ReactOS
+    - name: Test in LiberNT
       id: testpass
       continue-on-error: true
-      uses: vmactions/reactos-vm@b46bc678ca97c03c4379d9230fa4e122c49b151b
+      uses: vmactions/libernt-vm@2a83f74631e0d2fffde00c4dd61c1d3e1040ba35
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
